@@ -1,0 +1,19 @@
+{
+  "name": "gestion-medica",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd apps/backend && npm run dev",
+    "dev:frontend": "cd apps/frontend && npm run dev",
+    "build": "cd apps/frontend && npm run build",
+    "build:backend": "cd apps/backend && npm run prisma:generate",
+    "install:all": "cd apps/backend && npm install && cd ../frontend && npm install",
+    "start": "cd apps/backend && npm start",
+    "start:prod": "cd apps/backend && node src/server.js",
+    "prisma:generate": "cd apps/backend && npx prisma generate",
+    "prisma:migrate": "cd apps/backend && npx prisma migrate deploy",
+    "setup": "npm run install:all && npm run prisma:generate && npm run prisma:migrate && npm run build",
+    "ngrok": "npm run build && cd apps/backend && node src/server.js"
+  }
+}
